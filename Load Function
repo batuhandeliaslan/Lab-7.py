@@ -1,0 +1,17 @@
+def load_fleet_from_file(filename):
+    vehicles = []
+
+    with open(filename, "r") as f:
+        for line in f:
+            parts = line.strip().split(",")
+
+            if parts[0] == "Car":
+                vehicles.append(Car(parts[1], parts[2], int(parts[3]), parts[4], int(parts[5])))
+
+            elif parts[0] == "Truck":
+                vehicles.append(Truck(parts[1], parts[2], int(parts[3]), int(parts[4]), int(parts[5])))
+
+            elif parts[0] == "Motorcycle":
+                vehicles.append(Motorcycle(parts[1], parts[2], int(parts[3]), int(parts[4]), parts[5]))
+
+    return vehicles
