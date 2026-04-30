@@ -1,0 +1,9 @@
+def save_fleet_to_file(vehicles, filename):
+    with open(filename, "w") as f:
+        for v in vehicles:
+            if isinstance(v, Car):
+                f.write(f"Car,{v.vid},{v.model},{v.year},{v.fuel_type},{v.doors}\n")
+            elif isinstance(v, Truck):
+                f.write(f"Truck,{v.vid},{v.model},{v.year},{v.max_load},{v.axles}\n")
+            elif isinstance(v, Motorcycle):
+                f.write(f"Motorcycle,{v.vid},{v.model},{v.year},{v.engine_cc},{v.m_type}\n")
